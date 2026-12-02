@@ -1,0 +1,13 @@
+{
+  "name": "02-in-memory-rest-apis",
+  "version": "1.0.0",
+  "description": "Assignments 4 & 5: In-Memory REST APIs for Products and Employees",
+  "main": "products.js",
+  "scripts": {
+    "a4": "node products.js",
+    "a5": "node employees.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}

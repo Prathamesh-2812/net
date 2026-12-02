@@ -1,0 +1,16 @@
+{
+  "name": "03-crud-with-html-and-validation",
+  "version": "1.0.0",
+  "description": "Assignments 6, 7, 8, 9, 10: CRUD with HTML UI, Validation, and Error Handling Middleware",
+  "main": "student.js",
+  "scripts": {
+    "a6": "node student.js",
+    "a7": "node book.js",
+    "a8": "node product.js",
+    "a9": "node employee.js",
+    "a10": "node course.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}

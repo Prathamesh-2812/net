@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Student Management System</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 720px; margin: 30px auto; padding: 0 16px; }
+    input, button { padding: 8px; margin: 4px; }
+    table { width: 100%; border-collapse: collapse; margin-top: 16px; }
+    th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+  </style>
+</head>
+<body>
+  <h2>Assignment 6: Student Management System</h2>
+  <form id="studentForm">
+    <input type="text" id="name" placeholder="Name" required />
+    <input type="text" id="course" placeholder="Course" required />
+    <input type="number" id="marks" placeholder="Marks" required />
+    <button type="submit">Add Student</button>
+  </form>
+  <table>
+    <thead><tr><th>ID</th><th>Name</th><th>Course</th><th>Marks</th><th>Action</th></tr></thead>
+    <tbody id="tbody"></tbody>
+  </table>
+  <script>
+    async function loadStudents() {
+      const res = await fetch('/api/students');
+      const json = await res.json();
+      document.getElementById('tbody').innerHTML = json.data.map(s => `
+        <tr>
+          <td>${s.id}</td><td>${s.name}</td><td>${s.course}</td><td>${s.marks}</td>
+          <td><button onclick="deleteStudent(${s.id})">Delete</button></td>
+        </tr>`).join('');
+    }
+    document.getElementById('studentForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      await fetch('/api/students', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: document.getElementById('name').value,
+          course: document.getElementById('course').value,
+          marks: Number(document.getElementById('marks').value)
+        })
+      });
+      e.target.reset();
+      loadStudents();
+    });
+    async function deleteStudent(id) {
+      await fetch('/api/students/' + id, { method: 'DELETE' });
+      loadStudents();
+    }
+    loadStudents();
+  </script>
+</body>
+</html>

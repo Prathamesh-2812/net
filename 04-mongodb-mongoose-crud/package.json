@@ -1,0 +1,14 @@
+{
+  "name": "04-mongodb-mongoose-crud",
+  "version": "1.0.0",
+  "description": "Assignments 12 & 13: MongoDB and Mongoose CRUD & Schema Validation",
+  "main": "assignment-12/server.js",
+  "scripts": {
+    "a12": "node assignment-12/server.js",
+    "a13": "node assignment-13/server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "mongoose": "^8.9.5"
+  }
+}

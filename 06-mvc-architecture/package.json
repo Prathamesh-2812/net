@@ -1,0 +1,13 @@
+{
+  "name": "06-mvc-architecture",
+  "version": "1.0.0",
+  "description": "Assignment 18: Employee Management System using MVC Architecture",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "mongoose": "^8.9.5"
+  }
+}

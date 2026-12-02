@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Employee Management System</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 720px; margin: 30px auto; padding: 0 16px; }
+    input, button { padding: 8px; margin: 4px; }
+    table { width: 100%; border-collapse: collapse; margin-top: 16px; }
+    th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+    #msg { color: red; margin-top: 8px; }
+  </style>
+</head>
+<body>
+  <h2>Assignment 9: Employee Management System</h2>
+  <form id="empForm">
+    <input type="text" id="name" placeholder="Name" required />
+    <input type="text" id="department" placeholder="Department" required />
+    <input type="number" id="salary" placeholder="Salary" required />
+    <button type="submit">Add Employee</button>
+  </form>
+  <div id="msg"></div>
+  <table>
+    <thead><tr><th>ID</th><th>Name</th><th>Department</th><th>Salary</th><th>Action</th></tr></thead>
+    <tbody id="tbody"></tbody>
+  </table>
+  <script>
+    async function loadEmployees() {
+      const res = await fetch('/api/employees');
+      const json = await res.json();
+      document.getElementById('tbody').innerHTML = json.data.map(emp => `
+        <tr>
+          <td>${emp.id}</td><td>${emp.name}</td><td>${emp.department}</td><td>${emp.salary}</td>
+          <td><button onclick="deleteEmployee(${emp.id})">Delete</button></td>
+        </tr>`).join('');
+    }
+    document.getElementById('empForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const res = await fetch('/api/employees', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: document.getElementById('name').value,
+          department: document.getElementById('department').value,
+          salary: Number(document.getElementById('salary').value)
+        })
+      });
+      const data = await res.json();
+      document.getElementById('msg').textContent = res.ok ? '' : data.message;
+      if (res.ok) e.target.reset();
+      loadEmployees();
+    });
+    async function deleteEmployee(id) {
+      await fetch('/api/employees/' + id, { method: 'DELETE' });
+      loadEmployees();
+    }
+    loadEmployees();
+  </script>
+</body>
+</html>

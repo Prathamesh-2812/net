@@ -1,0 +1,18 @@
+{
+  "name": "05-auth-jwt-bcrypt-rbac",
+  "version": "1.0.0",
+  "description": "Assignments 14, 15, 16, 17: Registration, Login, JWT, Bcrypt, and RBAC",
+  "main": "assignment-14-register-login.js",
+  "scripts": {
+    "a14": "node assignment-14-register-login.js",
+    "a15": "node assignment-15-jwt-auth.js",
+    "a16": "node assignment-16-bcrypt.js",
+    "a17": "node assignment-17-rbac.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "express": "^4.21.2",
+    "jsonwebtoken": "^9.0.2",
+    "mongoose": "^8.9.5"
+  }
+}
